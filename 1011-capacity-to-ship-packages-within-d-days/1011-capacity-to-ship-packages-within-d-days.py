@@ -1,24 +1,18 @@
 class Solution:
-    def shipWithinDays(self, weights: list[int], days: int) -> int:
-        def canShip(capacity):
-            day_count = 1
-            current_weight = 0
-            
+    def shipWithinDays(self, weights, days):
+        left=max(weights)
+        right=sum(weights)
+        while left<=right:
+            mid=(left+right)//2
+            total=0
+            count=1
             for weight in weights:
-                if current_weight + weight > capacity:
-                    day_count += 1
-                    current_weight = 0
-                current_weight += weight
-            
-            return day_count <= days
-        
-        left, right = max(weights), sum(weights)
-        
-        while left < right:
-            mid = (left + right) // 2
-            if canShip(mid):
-                right = mid  # Try a smaller capacity
+                if total+weight>mid:
+                    count+=1
+                    total=0
+                total+=weight
+            if count<=days:
+                right=mid-1
             else:
-                left = mid + 1  # Increase capacity
-        
+                left=mid+1
         return left
